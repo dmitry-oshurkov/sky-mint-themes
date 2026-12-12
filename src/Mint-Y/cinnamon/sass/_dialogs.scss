@@ -410,6 +410,7 @@ $osd_radius: 20px;
 .info-osd {
   @extend %osd_base;
 
+  background-color: $color1;
   font-size: 1.2em;
   font-weight: 700;
   text-align: center;

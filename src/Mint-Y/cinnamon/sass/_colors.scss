@@ -65,6 +65,8 @@ $corner_bar_highlighted: null;
 }
 
 
+$color1: rgba(55, 65, 85, 0.85);
+
 // General
 $selected_fg_color: #ffffff;
 $radius: 6px;
@@ -96,3 +98,5 @@ $entry_bg: $bg_color2;
 $button_border: $entry_border;
 
 $corner_bar_unhighlighted: $borders_color;
+
+$panel_bg: #00000000;

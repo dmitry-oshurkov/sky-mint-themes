@@ -2,8 +2,7 @@
 
 import os
 
-VARIATIONS = ["Mint-Y",
-              "Mint-Y-Dark"]
+VARIATIONS = ["Mint-Y-Dark"]
 
 DEST = '../../usr/share/themes'
 
@@ -58,7 +57,7 @@ os.chdir(curdir)
 if __name__ == '__main__':
     print("Building themes")
     for variation in VARIATIONS:
-        dest_folder = os.path.join(DEST, variation)
+        dest_folder = os.path.join(DEST, "Sky-" + variation)
         os.system("mkdir -p %s" % dest_folder)
         if variation == "Mint-Y":
             print("    Building Mint-Y")
@@ -103,6 +102,7 @@ if __name__ == '__main__':
             os.system("cp -R libadwaita-* libadapta-* %s/" % dest_folder)
         elif variation == "Mint-Y-Dark":
             print("    Building Mint-Y-Dark")
+            os.system("cp index.theme-dark %s" % os.path.join(dest_folder, "index.theme"))
             # Gtk2
             version_folder = os.path.join(dest_folder, "gtk-2.0")
             os.system("mkdir -p %s" % version_folder)

@@ -277,24 +277,7 @@ StScrollBar {
 //
 .menu {
   color: $fg_color;
-  background-color: $bg_color;
-  box-shadow: 0 0 6px $shadow_color;
-
-  &-top {
-    border-radius: 0 0 $radius $radius;
-  }
-
-  &-bottom {
-    border-radius: $radius $radius 0 0;
-  }
-
-  &-left {
-    border-radius: 0 $radius $radius 0;
-  }
-
-  &-right {
-    border-radius: $radius 0 0 $radius;
-  }
+  padding: 2px; // gap between the popup and the panel/source
 }
 
 .popup-sub-menu {
@@ -310,7 +293,13 @@ StScrollBar {
   }
 }
 
-.popup-menu-content { padding: 1em 0em 1em 0em; }
+.popup-menu-content {
+  padding: 1em 0em 1em 0em;
+  border: 1px solid $borders_color;
+  border-radius: $radius;
+  background-color: $color1;
+  box-shadow: 0 0 6px $shadow_color;
+}
 .popup-menu-item {
   padding: .4em 1.75em;
   spacing: 1em;
@@ -392,6 +381,8 @@ StScrollBar {
   height: 40px;
   /* sets the width of vertical panels */
   width: 32px;
+  /* panel text-shadow */
+  text-shadow: 1px 1px 3px black;
   /* Set the symbolic foreground color for icons, and importantly, the system tray applet icons */
   color: $fg_color;
 
@@ -1019,7 +1010,7 @@ StScrollBar {
   border-top-color: $accent_color;
   border-top: 4px;
   border-radius: 5px;
-  background-color: $bg_color;
+  background-color: $color1;
   padding: 13px;
   spacing-rows: 10px;
   spacing-columns: 10px;
@@ -1183,7 +1174,7 @@ StScrollBar {
   &-favorites-box {
     padding: 10px;
     transition-duration: 300;
-    background-color: $bg_color2;
+    background-color: $color1;
     border: 1px solid $menus_border_color;
     border-radius: $radius;
   }
@@ -1377,11 +1368,7 @@ $base_padding: 7px;
   &-sidebar {
     padding: $appmenu_large_padding 0px;
     background-color: $bg_color2;
-    border-radius: $radius 0 0 0;
-    @at-root .menu-top #{&}    { border-radius: 0 0 0 $radius; }
-    @at-root .menu-bottom #{&} { border-radius: $radius 0 0 0; }
-    @at-root .menu-left #{&}   { border-radius: 0; }
-    @at-root .menu-right #{&}  { border-radius: 0; }
+    border-radius: $radius 0 0 $radius;
     border-right-width: 1px;
     border-color: $borders_color;
     spacing: 5px;
@@ -1890,25 +1877,16 @@ $base_padding: 7px;
 }
 
 .workspace-button {
-  border: 1px solid $borders_color;
   width: 2em;
   color: $insensitive_fg_color;
-  background-color: transparentize($fg_color, 0.95);
 
   &.vertical { height: 2em; }
 
   &:outlined {
-    background-color: $bg_color2;
     color: $fg_color;
-
-    &:hover { background-color: $bg_color3; }
   }
 
-  &:hover { background-color: $bg_color2; }
-
-  &:shaded { // this is a workspace with no open windows
-    background-color: darken($bg_color, 5%);
-  }
+  &:hover { background-color: $panel_active_bg; }
 }
 
 $workspace_window_color: if($variant == 'light', black, white);

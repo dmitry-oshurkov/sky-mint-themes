@@ -1,16 +1,60 @@
-Adding a Mint-Y theme
-=====================
+# Sky-Mint Themes
 
-1. Add new colors to `constants.py`
-2. Add new hue to `colorize.py`
-3. Add the new color name to the lists in `update-variations.py`
-4. Run the Python script `update-variations.py` for the new color (e.g. `./update-variations.py Red`). 
-This will generate new assets in `src/Mint-Y/variations/`.
-5. Manually create a new directory for the new theme in `files/usr/share/themes`. It's best to copy an existing one as a template.
-    
-    In there:
-    - Adapt the theme name in `index.theme`.
-    - Create new `thumbnail.png` images.
-6. Run the Python script `generate-themes.py`. This will create the themes in the local directory `usr/share/themes`.
-7. Test the themes by copying them to `~/.themes` and applying them.
-8. In Git commit and push all newly created files to a new branch.
+Тёмно-синяя вариация Mint-Y для Cinnamon — собирается только как
+`Sky-Mint-Y-Dark-<color>`.
+
+## Графические изменения
+
+- **Панель** полностью прозрачная, текст и иконки получили тень
+  `1px 1px 3px black` для читаемости на любых обоях.
+- **Меню, уведомления и панель избранного** используют полупрозрачный
+  сине-серый фон `rgba(55, 65, 85, 0.85)`.
+- **Все выпадающие меню** (главное меню, календарь, профиль и т.п.)
+  получили скругление `6px` со всех сторон и отступ `2px` от панели.
+- **Кнопки рабочих пространств** без рамки и фона; активная кнопка
+  больше не заливается акцентным цветом.
+
+## Сборка в Docker
+
+Собирает темы и складывает готовое дерево `usr/share/themes` в `dist/`
+(без `.deb`):
+
+```sh
+make docker
+```
+
+Установить для текущего пользователя:
+
+```sh
+mkdir -p ~/.local/share/themes
+cp -a dist/usr/share/themes/. ~/.local/share/themes/
+```
+
+Только тему Sky-Mint для текущего пользователя:
+
+```sh
+cp -a dist/usr/share/themes/Sky-Mint-Y-Dark-* ~/.local/share/themes/
+```
+
+Или установить системно:
+
+```sh
+sudo cp -a dist/usr/share/themes/. /usr/share/themes/
+```
+
+Без `make`:
+
+```sh
+docker build -t sky-mint-themes .
+rm -rf dist && mkdir -p dist
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD/dist:/out" sky-mint-themes
+```
+
+Собрать архив с темами:
+
+```sh
+docker run --rm --entrypoint tar sky-mint-themes \
+  -C /usr/share/themes -czf - . > sky-mint-themes.tar.gz
+mkdir -p dist/usr/share/themes
+tar -xzf sky-mint-themes.tar.gz -C dist/usr/share/themes
+```

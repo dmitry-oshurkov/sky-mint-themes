@@ -1,15 +1,15 @@
 #!/usr/bin/python3
 import os
 
-from constants import X_HEX_ACCENTS, X_RGB_ACCENTS, x_hex_colors, x_rgb_colors
 from constants import Y_HEX_ACCENT1, Y_HEX_ACCENT2
 from constants import y_hex_colors1, y_hex_colors2
 
-def x_colorize_directory (path, variation):
-    for accent in X_HEX_ACCENTS:
-        os.system("find %s -name '*.*' -type f -exec sed -i 's/%s/%s/gI' {}  \\;" % (path, accent, x_hex_colors[variation]))
-    for accent in X_RGB_ACCENTS:
-        os.system("find %s -name '*.*' -type f -exec sed -i 's/%s/%s/gI' {}  \\;" % (path, accent, x_rgb_colors[variation]))
+def change_value (key, value, file):
+    if value is not None:
+        command = "sed -i '/%(key)s=/c\\%(key)s=%(value)s' %(file)s" % {'key':key, 'value':value, 'file':file}
+    else:
+        command = "sed -i '/%(key)s=/d' %(file)s" % {'key':key, 'file':file}
+    os.system(command)
 
 def y_colorize_directory (path, variation):
     for accent in Y_HEX_ACCENT1:
@@ -24,87 +24,7 @@ start_dir = os.getcwd()
 
 os.system("mkdir -p usr/share/themes")
 
-# Mint-X ##################################################################
-
-# First build the Gtk4 css
-os.chdir("src/Mint-X/theme/Mint-X/gtk-4.0/")
-os.system("pysassc ./sass/gtk.scss gtk.css")
-os.system("pysassc ./sass/gtk-dark.scss gtk-dark.css")
-os.chdir(start_dir)
-
-# Then the Gtk3 css
-os.chdir("src/Mint-X/theme/Mint-X/gtk-3.0/")
-os.system("pysassc ./sass/gtk.scss gtk.css")
-os.system("pysassc ./sass/gtk-dark.scss gtk-dark.css")
-os.chdir(start_dir)
-
-os.system("cp -R src/Mint-X/theme/* usr/share/themes/")
-
-# Now do the other themes and color variations
-for color in os.listdir("src/Mint-X/variations"):
-    path = os.path.join("src/Mint-X/variations", color)
-    if os.path.isdir(path):
-        theme = "usr/share/themes/Mint-X-%s" % color
-        os.system("cp -R usr/share/themes/Mint-X %s" % theme)
-        os.system("cp -R src/Mint-X/variations/%s/* %s/" % (color, theme))
-
-        # Accent color
-        accent_files = []
-        accent_files.append(os.path.join(theme, "gtk-2.0", "gtkrc"))
-        accent_files.append(os.path.join(theme, "gtk-3.0", "settings.ini"))
-        accent_files.append(os.path.join(theme, "gtk-3.0", "sass", "_colors.scss"))
-        accent_files.append(os.path.join(theme, "gtk-4.0", "sass", "_colors.scss"))
-        accent_files.append(os.path.join(theme, "libadwaita-1.5", "defaults-light.css"))
-        accent_files.append(os.path.join(theme, "libadapta-1.5", "defaults-light.css"))
-        accent_files.append(os.path.join(theme, "libadwaita-1.5", "defaults-dark.css"))
-        accent_files.append(os.path.join(theme, "libadapta-1.5", "defaults-dark.css"))
-        accent_files.append(os.path.join(theme, "libadwaita-1.7", "defaults-light.css"))
-        accent_files.append(os.path.join(theme, "libadwaita-1.7", "defaults-dark.css"))
-        for file in accent_files:
-            for accent in X_HEX_ACCENTS:
-                os.system("sed -i s'/%(accent)s/%(color_accent)s/' %(file)s" % {'accent': accent, 'color_accent': x_hex_colors[color], 'file': file})
-
-        # Build sass
-        sass_dir = os.path.join(theme, "gtk-4.0")
-        os.chdir(sass_dir)
-        os.system("pysassc ./sass/gtk.scss gtk.css")
-        os.system("pysassc ./sass/gtk-dark.scss gtk-dark.css")
-        os.system("rm -rf sass parse-sass.sh")
-        os.chdir(start_dir)
-
-        sass_dir = os.path.join(theme, "gtk-3.0")
-        os.chdir(sass_dir)
-        os.system("pysassc ./sass/gtk.scss gtk.css")
-        os.system("pysassc ./sass/gtk-dark.scss gtk-dark.css")
-        os.system("rm -rf sass parse-sass.sh")
-        os.chdir(start_dir)
-
-        # Cinnamon theme name
-        file = os.path.join(theme, "cinnamon", "theme.json")
-        if os.path.exists(file):
-            os.system("sed -i s'/Mint-X/Mint-X-%(color)s/' %(file)s" % {'color': color, 'file': file})
-
-        # Cinnamon colors
-        file = os.path.join(theme, "cinnamon", "cinnamon.css")
-        if os.path.exists(file):
-            for accent in X_HEX_ACCENTS:
-                os.system("sed -i s'/%(accent)s/%(color_accent)s/' %(file)s" % {'accent': accent, 'color_accent': x_hex_colors[color], 'file': file})
-            for accent in X_RGB_ACCENTS:
-                os.system("sed -i s'/%(accent)s/%(color_accent)s/' %(file)s" % {'accent': accent, 'color_accent': x_rgb_colors[color], 'file': file})
-
-        # Openbox colors
-        file = os.path.join(theme, "openbox-3", 'themerc')
-        if os.path.exists(file):
-            for accent in X_HEX_ACCENTS:
-                os.system("sed -i s'/%(accent)s/%(color_accent)s/' %(file)s" % {'accent': accent, 'color_accent': x_hex_colors[color], 'file': file})
-
-
-
-
-os.system("rm -rf usr/share/themes/Mint-X/gtk-3.0/sass usr/share/themes/Mint-X/gtk-3.0/parse-sass.sh")
-os.system("rm -rf usr/share/themes/Mint-X/gtk-4.0/sass usr/share/themes/Mint-X/gtk-4.0/parse-sass.sh")
-
-# Mint-Y #################################################################
+# Sky-Mint-Y-Dark ########################################################
 
 curdir = os.getcwd()
 
@@ -112,17 +32,22 @@ os.chdir("src/Mint-Y")
 os.system("./build-themes.py")
 os.chdir(curdir)
 
-# Mint-Y color variations
+# Sky-Mint-Y-Dark color variations
 for color in y_hex_colors1.keys():
-    for variant in ["", "-Dark"]:
-        original_name = "Mint-Y%s" % variant
+    for variant in ["-Dark"]:
+        original_name = "Sky-Mint-Y%s" % variant
         path = os.path.join("src/Mint-Y/variations/%s" % color)
         if os.path.isdir(path):
             print("Derivating %s-%s" % (original_name, color))
 
             # Copy theme
             theme = "usr/share/themes/%s-%s" % (original_name, color)
+            theme_index = os.path.join(theme, "index.theme")
             os.system("cp -R usr/share/themes/%s %s" % (original_name, theme))
+
+            # Theme name
+            for key in ["Name", "GtkTheme", "IconTheme"]:
+                change_value(key, "%s-%s" % (original_name, color), theme_index)
 
             # Regenerate GTK4 sass
             os.system("cp -R src/Mint-Y/gtk-4.0/sass %s/gtk-4.0/" % theme)
@@ -219,6 +144,3 @@ for color in y_hex_colors1.keys():
                 os.system("sed -i s'/%(accent)s/%(color_accent)s/gI' %(file)s" % {'accent': accent, 'color_accent': y_hex_colors1[color], 'file': file})
             for accent in Y_HEX_ACCENT2:
                 os.system("sed -i s'/%(accent)s/%(color_accent)s/gI' %(file)s" % {'accent': accent, 'color_accent': y_hex_colors2[color], 'file': os.path.join (theme, "openbox-3", "themerc")})
-
-# Files
-os.system("cp -R files/* ./")

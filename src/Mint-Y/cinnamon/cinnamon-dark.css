@@ -238,16 +238,7 @@ StScrollBar {
 
 .menu {
   color: #e1e1e1;
-  background-color: #222226;
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5); }
-  .menu-top {
-    border-radius: 0 0 6px 6px; }
-  .menu-bottom {
-    border-radius: 6px 6px 0 0; }
-  .menu-left {
-    border-radius: 0 6px 6px 0; }
-  .menu-right {
-    border-radius: 6px 0 0 6px; }
+  padding: 2px; }
 
 .popup-sub-menu {
   background-color: #222226;
@@ -262,7 +253,11 @@ StScrollBar {
       border-width: 0; }
 
 .popup-menu-content {
-  padding: 1em 0em 1em 0em; }
+  padding: 1em 0em 1em 0em;
+  border: 1px solid #303036;
+  border-radius: 6px;
+  background-color: rgba(55, 65, 85, 0.85);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5); }
 
 .popup-menu-item {
   padding: .4em 1.75em;
@@ -330,6 +325,8 @@ StScrollBar {
   height: 40px;
   /* sets the width of vertical panels */
   width: 32px;
+  /* panel text-shadow */
+  text-shadow: 1px 1px 3px black;
   /* Set the symbolic foreground color for icons, and importantly, the system tray applet icons */
   color: #e1e1e1; }
   #panelLeft {
@@ -426,7 +423,7 @@ StScrollBar {
 .panel-top, .panel-bottom, .panel-left, .panel-right {
   color: #ffffff;
   border: none;
-  background-color: rgba(29, 29, 33, 0.99);
+  background-color: rgba(0, 0, 0, 0);
   font-size: 1em;
   padding: 0px; }
 
@@ -815,7 +812,7 @@ StScrollBar {
   border-top-color: #35a854;
   border-top: 4px;
   border-radius: 5px;
-  background-color: #222226;
+  background-color: rgba(55, 65, 85, 0.85);
   padding: 13px;
   spacing-rows: 10px;
   spacing-columns: 10px;
@@ -860,7 +857,7 @@ StScrollBar {
 .switcher-list {
   color: #e1e1e1;
   border: 1px solid #303036;
-  background-color: #1d1d21;
+  background-color: #00000000;
   border-radius: 6px;
   padding: 20px; }
   .switcher-list > StBoxLayout {
@@ -922,7 +919,7 @@ StScrollBar {
 .menu-favorites-box {
   padding: 10px;
   transition-duration: 300;
-  background-color: #303036;
+  background-color: rgba(55, 65, 85, 0.85);
   border: 1px solid rgba(0, 0, 0, 0);
   border-radius: 6px; }
 
@@ -1051,18 +1048,10 @@ StScrollBar {
 .appmenu-sidebar {
   padding: 15px 0px;
   background-color: #303036;
-  border-radius: 6px 0 0 0;
+  border-radius: 6px 0 0 6px;
   border-right-width: 1px;
   border-color: #303036;
   spacing: 5px; }
-  .menu-top .appmenu-sidebar {
-    border-radius: 0 0 0 6px; }
-  .menu-bottom .appmenu-sidebar {
-    border-radius: 6px 0 0 0; }
-  .menu-left .appmenu-sidebar {
-    border-radius: 0; }
-  .menu-right .appmenu-sidebar {
-    border-radius: 0; }
   .appmenu-sidebar .appmenu-system-button {
     background-color: #494951; }
     .appmenu-sidebar .appmenu-system-button-lock:hover {
@@ -1435,21 +1424,14 @@ StScrollBar {
   padding: 0 4px; }
 
 .workspace-button {
-  border: 1px solid #303036;
   width: 2em;
-  color: rgba(225, 225, 225, 0.45);
-  background-color: rgba(225, 225, 225, 0.05); }
+  color: rgba(225, 225, 225, 0.45); }
   .workspace-button.vertical {
     height: 2em; }
   .workspace-button:outlined {
-    background-color: #303036;
     color: #e1e1e1; }
-    .workspace-button:outlined:hover {
-      background-color: #44444c; }
   .workspace-button:hover {
-    background-color: #303036; }
-  .workspace-button:shaded {
-    background-color: #161619; }
+    background-color: #41584d; }
 
 .workspace-graph {
   padding: 4px;
@@ -1937,6 +1919,7 @@ StScrollBar {
     background-color: #e1e1e1; }
 
 .info-osd {
+  background-color: rgba(55, 65, 85, 0.85);
   font-size: 1.2em;
   font-weight: 700;
   text-align: center; }
@@ -2025,7 +2008,7 @@ StScrollBar {
 On-Screen Keyboard (>= Cinnamon 6.6)
 */
 #virtual-keyboard {
-  background-color: #1d1d21;
+  background-color: #00000000;
   box-shadow: inset 0 1px 0 0 #303036; }
 
 .vkeyboard-key-container {

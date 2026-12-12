@@ -1,9 +1,12 @@
 src/Mint-Y/gtk-3.0/.sass-cache
 src/Mint-Y/cinnamon/sass-cache
+usr/share
 __pycache__/
 
 # SASS cache files
 *.scssc
+
+.idea/
 
 # build files
 debian/*.debhelper.log
@@ -12,3 +15,4 @@ debian/.debhelper/
 debian/files
 debian/mint-themes/
 /usr/
+/dist/
